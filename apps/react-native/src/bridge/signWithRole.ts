@@ -39,7 +39,7 @@ export const createPayer = (context: SigningContext) => async (account: any) => 
     return createProposer(context)(account);
   }
 
-  const ADDRESS = payerStatus.feePayer.address ?? '0x319e67f2ef9d937f';
+  const ADDRESS = payerStatus.feePayer.address ?? '0xcfd3900e703c72cd';
   const KEY_ID = payerStatus.feePayer.keyIndex ?? 0;
 
   return {

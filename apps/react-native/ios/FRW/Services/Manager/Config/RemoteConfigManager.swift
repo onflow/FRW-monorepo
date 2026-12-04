@@ -40,11 +40,11 @@ class RemoteConfigManager {
     var emptyAddress: String {
         switch currentNetwork {
         case .mainnet:
-            return "0x319e67f2ef9d937f"
+            return "0xcfd3900e703c72cd"
         case .testnet:
             return "0xcb1cf3196916f9e2"
         default:
-            return "0x319e67f2ef9d937f"
+            return "0xcfd3900e703c72cd"
         }
     }
 
