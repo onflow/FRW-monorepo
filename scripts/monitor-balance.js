@@ -104,7 +104,9 @@ function sendDiscordNotification(payload, webhookUrl) {
     let stderr = '';
 
     // notify-discord.js reads the raw payload from stdin when --payload is given
-    // without an inline value.
+    // without an inline value. If the child exits before reading it the write can
+    // fail; the child's exit code is the signal we act on, so don't crash on it.
+    child.stdin.on('error', () => {});
     child.stdin.end(JSON.stringify(payload));
     child.stdout.on('data', (chunk) => {
       stdout += chunk.toString();
