@@ -93,15 +93,19 @@ function sendDiscordNotification(payload, webhookUrl) {
   return new Promise((resolve, reject) => {
     const child = spawn(
       'node',
-      [require.resolve('./notify-discord.js'), '--payload', JSON.stringify(payload)],
+      [require.resolve('./notify-discord.js'), '--payload'],
       {
-        stdio: ['ignore', 'pipe', 'pipe'],
+        stdio: ['pipe', 'pipe', 'pipe'],
         env: { ...process.env, DISCORD_WEBHOOK_URL: webhookUrl },
       }
     );
 
     let stdout = '';
     let stderr = '';
+
+    // notify-discord.js reads the raw payload from stdin when --payload is given
+    // without an inline value.
+    child.stdin.end(JSON.stringify(payload));
     child.stdout.on('data', (chunk) => {
       stdout += chunk.toString();
     });

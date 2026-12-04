@@ -31,6 +31,13 @@ for (let i = 0; i < args.length; i++) {
     i += 1;
   } else if (arg === '--payload') {
     rawPayload = true;
+    // Optional inline value: `--payload '<json>'`. Without it, the raw JSON is
+    // read from stdin, as documented in the usage block above.
+    const inline = args[i + 1];
+    if (inline !== undefined && !inline.startsWith('--')) {
+      message = inline;
+      i += 1;
+    }
   }
 }
 
@@ -74,6 +81,7 @@ function sendMessage(content) {
     {
       method: 'POST',
       hostname: parsedUrl.hostname,
+      port: parsedUrl.port || 443,
       path: parsedUrl.pathname + parsedUrl.search,
       headers: {
         'Content-Type': 'application/json',
